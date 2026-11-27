@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="xkKm-EGvHzwALVdsiyZX">
-    <mxGraphModel dx="9090" dy="3311" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="10127" dy="4720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1534,6 +1534,168 @@
             <mxPoint x="-2360" y="1650" as="sourcePoint" />
             <mxPoint x="-2190" y="1690" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="er_ent_operatie" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;OPERATIE&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="-474" y="-300" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_pk" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;id_operatie (Cheie Primara)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="-714" y="-280" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_pk" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_pk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_den" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;denumire_operatie&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="160" x="-479" y="-490" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_den" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_den" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_tip" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;tip_operatie&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="130" x="-305" y="-445" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_tip" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_tip" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_data" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;data_operatie&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="140" x="-654" y="-445" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_data" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_data" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_dur" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;durata_minute&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="140" x="-270" y="-292.5" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_dur" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_dur" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_anes" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;tip_anestezie&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="140" x="-619" y="-140" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_anes" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_anes" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_rez" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;rezultat&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="120" x="-230" y="-210" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_rez" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_rez" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_op_obs" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;observatii&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="120" x="-390" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_op_obs" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_op_obs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rho_med_op" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;EFECTUEAZA OPERATIE&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="150" x="120" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_med_rho_op" edge="1" parent="1" source="0xNXUC5vmCwnBnbXtQIQ-4" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_med_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_op_rho_med" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_med_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rho_anim_op" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;SUPUS LA OPERATIE&lt;/span&gt;" vertex="1">
+          <mxGeometry height="140" width="150" x="-1729" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_anim_rho_op" edge="1" parent="1" source="0xNXUC5vmCwnBnbXtQIQ-6" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_anim_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_op_rho_anim" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_anim_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rho_cns_op" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;span style=&quot;font-size: 13px;&quot;&gt;ASOCIAT LA CONSULTATIE&lt;/span&gt;" vertex="1">
+          <mxGeometry height="140" width="150" x="-469" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_cns_rho_op" edge="1" parent="1" source="0xNXUC5vmCwnBnbXtQIQ-8" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_cns_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_op_rho_cns" edge="1" parent="1" source="er_ent_operatie" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_cns_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_ent_accesoriu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;ACCESORIU&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="1150" y="2255" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_acc_pk" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;id_accesoriu (Cheie Primara)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="190" x="960" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_acc_pk" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_acc_pk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_acc_den" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;denumire&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="120" x="1160" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_acc_den" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_acc_den" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_acc_cat" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;categorie&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="120" x="1290" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_acc_cat" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_acc_cat" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_acc_pa" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;pret_achizitie&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="130" x="1000" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_acc_pa" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_acc_pa" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_acc_pv" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;pret_vanzare&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="130" x="1140" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_acc_pv" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_acc_pv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_acc_min" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;stoc_minim&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="120" x="1280" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_acc_min" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_acc_min" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rho_fur_acc" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;LIVREAZA ACCESORIU&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="150" x="830" y="2195" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_fur_rho_acc" edge="1" parent="1" source="0xNXUC5vmCwnBnbXtQIQ-14" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_fur_acc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_acc_rho_fur" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_fur_acc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_ent_stoc_acc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;STOC_ACCESORIU&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="170" x="1850" y="2255" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_stacc_pk" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;id_stoc_accesoriu (Cheie Primara)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="210" x="1720" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_stacc_pk" edge="1" parent="1" source="er_ent_stoc_acc" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_stacc_pk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_stacc_cant" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;cantitate_disponibila&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="170" x="1940" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_stacc_cant" edge="1" parent="1" source="er_ent_stoc_acc" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_stacc_cant" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_stacc_loc" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;locatie_raft&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="130" x="1730" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_stacc_loc" edge="1" parent="1" source="er_ent_stoc_acc" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_stacc_loc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_att_stacc_data" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font size=&quot;3&quot;&gt;data_actualizarii&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="150" x="1890" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_er_att_stacc_data" edge="1" parent="1" source="er_ent_stoc_acc" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_att_stacc_data" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rho_acc_stoc" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;DETINE STOC FIZIC&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="150" x="1500" y="2215" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_acc_rho_st" edge="1" parent="1" source="er_ent_accesoriu" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_acc_stoc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_edge_st_rho_acc" edge="1" parent="1" source="er_ent_stoc_acc" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="er_rho_acc_stoc" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

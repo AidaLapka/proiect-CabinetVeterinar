@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Diagrama Cazuri de Utilizare - Administrator" id="DiagramaUCAdministrator_Estetic">
-    <mxGraphModel dx="2010" dy="1192" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2050" pageHeight="1245" math="0" shadow="0">
+    <mxGraphModel dx="2483" dy="1460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2050" pageHeight="1245" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,10 +8,10 @@
           <mxGeometry height="42" width="1970" x="40" y="40" as="geometry" />
         </mxCell>
         <mxCell id="bnd_left" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" value="" vertex="1">
-          <mxGeometry height="1060" width="900" x="40" y="95" as="geometry" />
+          <mxGeometry height="1135" width="900" x="40" y="95" as="geometry" />
         </mxCell>
         <mxCell id="bnd_right" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" value="" vertex="1">
-          <mxGeometry height="1060" width="900" x="1110" y="95" as="geometry" />
+          <mxGeometry height="1135" width="900" x="1110" y="95" as="geometry" />
         </mxCell>
         <mxCell id="hdr_left" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="MODULUL 1: APROVIZIONARE, STOCURI, SERVICII &amp;amp; GESTIUNE FINANCIARĂ" vertex="1">
           <mxGeometry height="30" width="880" x="50" y="110" as="geometry" />
@@ -570,6 +570,40 @@
         </mxCell>
         <mxCell id="wWhcxJZiWIcvByBVWatU-1" edge="1" parent="1" source="adm_usr_1" style="edgeStyle=orthogonalEdgeStyle;shape=taperedArrow;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;" target="adm_usr_1">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="adm_acc" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontStyle=1;align=center;" value="Gestionare catalog &amp;amp; stocuri accesorii" vertex="1">
+          <mxGeometry height="52" width="220" x="700" y="1145" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_adm_acc" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;" target="adm_acc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="adm_acc_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Adăugare / Modificare accesoriu" vertex="1">
+          <mxGeometry height="36" width="185" x="480" y="1125" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_acc_1" edge="1" parent="1" source="adm_acc" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="adm_acc_1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="adm_acc_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Monitorizare stoc critic / epuizat" vertex="1">
+          <mxGeometry height="36" width="185" x="270" y="1125" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_acc_2" edge="1" parent="1" source="adm_acc" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="adm_acc_2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" x="0.8461" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="adm_acc_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Comandă furnizor recomandat" vertex="1">
+          <mxGeometry height="36" width="185" x="480" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_acc_3" edge="1" parent="1" source="adm_acc" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="adm_acc_3" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="adm_acc_4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Vânzare accesorii pe factură" vertex="1">
+          <mxGeometry height="36" width="185" x="270" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_acc_4" edge="1" parent="1" source="adm_acc" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="adm_acc_4" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" x="0.864" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

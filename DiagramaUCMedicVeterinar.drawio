@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Diagrama Cazuri de Utilizare - Medic Veterinar" id="DiagramaUCMedicVeterinar_Estetic">
-    <mxGraphModel dx="1211" dy="718" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2050" pageHeight="1015" math="0" shadow="0">
+    <mxGraphModel dx="1986" dy="1168" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2050" pageHeight="1015" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,10 +8,10 @@
           <mxGeometry height="42" width="1970" x="40" y="40" as="geometry" />
         </mxCell>
         <mxCell id="bnd_left" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" value="" vertex="1">
-          <mxGeometry height="830" width="900" x="40" y="95" as="geometry" />
+          <mxGeometry height="895" width="900" x="40" y="95" as="geometry" />
         </mxCell>
         <mxCell id="bnd_right" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" value="" vertex="1">
-          <mxGeometry height="830" width="900" x="1110" y="95" as="geometry" />
+          <mxGeometry height="895" width="900" x="1110" y="95" as="geometry" />
         </mxCell>
         <mxCell id="hdr_left" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="MODULUL 1: PROCEDURI MEDICALE, DIAGNOSTICE &amp;amp; TERAPIE (EXCLUSIV)" vertex="1">
           <mxGeometry height="30" width="880" x="50" y="120" as="geometry" />
@@ -415,6 +415,60 @@
         </mxCell>
         <mxCell id="assoc_med_rap" edge="1" parent="1" source="actor_medic" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;" target="med_rap">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="med_op" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontStyle=1;align=center;" value="Gestionare intervenții chirurgicale" vertex="1">
+          <mxGeometry height="52" width="220" x="700" y="895" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_med_op" edge="1" parent="1" source="actor_medic" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;" target="med_op" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="med_op_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Înregistrare operație planificată" vertex="1">
+          <mxGeometry height="36" width="185" x="480" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_med_op_1" edge="1" parent="1" source="med_op" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="med_op_1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="med_op_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Înregistrare operație de urgență" vertex="1">
+          <mxGeometry height="36" width="185" x="270" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_med_op_2" edge="1" parent="1" source="med_op" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="med_op_2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" x="0.8461" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="med_op_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Consemnare protocol anestezic" vertex="1">
+          <mxGeometry height="36" width="185" x="480" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_med_op_3" edge="1" parent="1" source="med_op" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="med_op_3" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="med_op_4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Înregistrare evoluție post-operatorie" vertex="1">
+          <mxGeometry height="36" width="185" x="270" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_med_op_4" edge="1" parent="1" source="med_op" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="med_op_4" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" x="0.864" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="med_alerta_vac" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontStyle=1;align=center;" value="Monitorizare alerte rapel vaccinare" vertex="1">
+          <mxGeometry height="52" width="220" x="1130" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_med_alerta_vac" edge="1" parent="1" source="actor_medic" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;" target="med_alerta_vac" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="med_alvac_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Filtrare rapeluri: Astăzi / 3z / 7z" vertex="1">
+          <mxGeometry height="36" width="185" x="1380" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_med_alvac_1" edge="1" parent="1" source="med_alerta_vac" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="med_alvac_1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="med_alvac_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Helvetica;fontSize=9.5;fontStyle=0;align=center;" value="Notificare proprietari animale" vertex="1">
+          <mxGeometry height="36" width="185" x="1590" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_med_alvac_2" edge="1" parent="1" source="med_alerta_vac" style="endArrow=open;endSize=6;dashed=1;html=1;rounded=0;strokeColor=#555555;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#555555;align=center;verticalAlign=bottom;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="med_alvac_2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" x="0.9143" y="5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

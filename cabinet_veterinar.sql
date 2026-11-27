@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 19, 2026 at 06:52 PM
+-- Generation Time: Nov 27, 2026 at 12:21 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,41 @@ SET time_zone = "+00:00";
 --
 -- Database: `cabinet_veterinar`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `accesorii`
+--
+
+CREATE TABLE `accesorii` (
+  `id_accesoriu` int(11) NOT NULL,
+  `denumire` varchar(100) NOT NULL,
+  `categorie` varchar(50) NOT NULL,
+  `id_furnizor` int(11) NOT NULL,
+  `producator` varchar(100) DEFAULT NULL,
+  `pret_achizitie` decimal(10,2) NOT NULL,
+  `pret_vanzare` decimal(10,2) NOT NULL,
+  `stoc_minim` int(11) NOT NULL DEFAULT 3,
+  `unitate_masura` varchar(20) NOT NULL DEFAULT 'buc',
+  `activ` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `accesorii`
+--
+
+INSERT INTO `accesorii` (`id_accesoriu`, `denumire`, `categorie`, `id_furnizor`, `producator`, `pret_achizitie`, `pret_vanzare`, `stoc_minim`, `unitate_masura`, `activ`) VALUES
+(1, 'Hrana uscata gastrointestinal Royal Canin 2kg', 'Hrana & Diete', 1, 'Royal Canin', 65.00, 110.00, 5, 'buc', 1),
+(2, 'Hrana hipoalergenica Hill\'s Prescription Diet 1.5kg', 'Hrana & Diete', 1, 'Hill\'s', 75.00, 125.00, 4, 'buc', 1),
+(3, 'Lesa retractabila automata Flexi New Classic 5m', 'Lese & Zgarzi', 3, 'Flexi', 40.00, 75.00, 3, 'buc', 1),
+(4, 'Zgarda reglabila din piele naturala marime L', 'Lese & Zgarzi', 3, 'Hunter', 35.00, 65.00, 2, 'buc', 1),
+(5, 'Cusca transport animale talie medie Skudo 3', 'Transport & Custi', 5, 'MPS Skudo', 90.00, 160.00, 2, 'buc', 1),
+(6, 'Sampon dermatologic antiseptic cu clorhexidina 200ml', 'Igiena & Cosmetica', 2, 'Ceva Sante', 28.00, 52.00, 5, 'buc', 1),
+(7, 'Solutie igiena oculara si auriculara Optixcare 100ml', 'Igiena & Cosmetica', 2, 'Aventix', 22.00, 45.00, 4, 'buc', 1),
+(8, 'Ansamblu de joaca si sisal zgariat pentru pisici 60cm', 'Jucarii & Confort', 5, 'Trixie', 55.00, 95.00, 2, 'buc', 1),
+(9, 'Jucarie interactiva inteligenta KONG Classic L', 'Jucarii & Confort', 3, 'KONG', 32.00, 58.00, 3, 'buc', 1),
+(10, 'Perie profesionala pentru descalcit Furminator M/L', 'Igiena & Cosmetica', 5, 'Furminator', 50.00, 95.00, 3, 'buc', 1);
 
 -- --------------------------------------------------------
 
@@ -127,7 +162,9 @@ INSERT INTO `consultatii` (`id_consultatie`, `id_animal`, `id_medic`, `id_progra
 (9, 10, 1, 11, '2026-11-13 15:30:00', 'Halitoza severa, depozite masive de tartru', 'Gingivita marginala, sangerare usoara la sondare', 30.50, 'Detartraj cu ultrasunete si lustruire efectuate cu succes'),
 (10, 13, 3, 12, '2026-11-15 11:45:00', 'Evaluare anuala de rasa, murmur cardiac discret', 'Fara aritmii, contractilitate miocardica normala', 3.60, 'Reevaluare periodica peste 6 luni'),
 (11, 14, 1, NULL, '2026-11-14 19:20:00', 'URGENTA MAJORA: Ingestie accidentala otrava de soareci (rodenticid), hematemeza si paloare', 'Mucoase palide, timp reumplere capilara prelungit, puls slab', 42.00, 'Terapie intensiva urgenta: perfuzie i.v., spalatura, Vitamina K1 injectabil'),
-(12, 6, 4, NULL, '2026-11-16 21:00:00', 'URGENTA: Plaga muscata profunda la nivel cervical in urma unei altercatii', 'Plaga anfractuoasa 5cm, hemoragie activa moderata', 14.50, 'Hemostaza urgenta, toaleta chirurgicala, sutura si antibiotic');
+(12, 6, 4, NULL, '2026-11-16 21:00:00', 'URGENTA: Plaga muscata profunda la nivel cervical in urma unei altercatii', 'Plaga anfractuoasa 5cm, hemoragie activa moderata', 14.50, 'Hemostaza urgenta, toaleta chirurgicala, sutura si antibiotic'),
+(13, 1, 1, NULL, '2026-11-20 10:00:00', 'Control periodic post-adoptie. Proprietarul doreste evaluarea starii generale.', 'Examinare clinica completa: cord, pulmon, cavitate orala normale. Animal vioi, normoponderal.', 28.60, 'Animal sanatos clinic. Nu necesita tratament medicamentos. Recomandata hrana premium si miscare zilnica.'),
+(14, 8, 2, NULL, '2026-11-21 15:30:00', 'Control de rutina pentru toaletaj unghii si verificare urechi.', 'Canale auriculare curate, fara secretii. Unghii scurtate. Fara semne de patologie.', 4.15, 'Stare generala excelenta. Fara medicatie prescrisa. Se recomanda mentinerea periajului saptamanal.');
 
 -- --------------------------------------------------------
 
@@ -237,7 +274,10 @@ INSERT INTO `consultatii_servicii` (`id_consultatie`, `id_serviciu`, `cantitate`
 (11, 10, 1, 120.00, 'Terapie intensiva si perfuzie reechilibrare i.v.'),
 (11, 11, 2, 60.00, 'Administrare injectabila antidot Vitamina K1'),
 (12, 2, 1, 180.00, 'Consultatie de urgenta traumatologie'),
-(12, 11, 1, 30.00, 'Administrare antibiotic injectabil post-operator');
+(12, 11, 1, 30.00, 'Administrare antibiotic injectabil post-operator'),
+(13, 1, 1, 80.00, 'Control general post-adoptie'),
+(14, 1, 1, 80.00, 'Evaluare de rutina'),
+(14, 7, 1, 70.00, 'Toaletaj auricular si scurtat unghii');
 
 -- --------------------------------------------------------
 
@@ -288,6 +328,7 @@ CREATE TABLE `detalii_factura` (
   `id_factura` int(11) NOT NULL,
   `id_serviciu` int(11) DEFAULT NULL,
   `id_medicament` int(11) DEFAULT NULL,
+  `id_accesoriu` int(11) DEFAULT NULL,
   `descriere` varchar(255) NOT NULL,
   `cantitate` decimal(8,2) NOT NULL DEFAULT 1.00,
   `pret_unitar` decimal(10,2) NOT NULL,
@@ -298,39 +339,39 @@ CREATE TABLE `detalii_factura` (
 -- Dumping data for table `detalii_factura`
 --
 
-INSERT INTO `detalii_factura` (`id_detaliu_factura`, `id_factura`, `id_serviciu`, `id_medicament`, `descriere`, `cantitate`, `pret_unitar`, `valoare`) VALUES
-(1, 1, 1, NULL, 'Serviciu: Consultatie generala', 1.00, 100.00, 100.00),
-(2, 1, 6, NULL, 'Serviciu: Toaletaj auricular si curatare', 1.00, 50.00, 50.00),
-(3, 1, NULL, 2, 'Medicament: Otisan Solutie Otica 20ml', 1.00, 45.00, 45.00),
-(4, 2, 1, NULL, 'Serviciu: Consultatie generala', 1.00, 100.00, 100.00),
-(5, 3, 4, NULL, 'Serviciu: Vaccinare polivalenta felina', 1.00, 110.00, 110.00),
-(6, 3, 7, NULL, 'Serviciu: Microcipare si emitere carnet', 1.00, 80.00, 80.00),
-(7, 4, 1, NULL, 'Serviciu: Consultatie generala ortopedica', 1.00, 100.00, 100.00),
-(8, 4, 11, NULL, 'Serviciu: Manopera administrare tratament injectabil', 1.00, 30.00, 30.00),
-(9, 4, NULL, 11, 'Medicament: Rimadyl 50mg comprimate', 1.00, 95.00, 95.00),
-(10, 5, 1, NULL, 'Serviciu: Consultatie cardiologica specializata', 1.00, 100.00, 100.00),
-(11, 5, 8, NULL, 'Serviciu: Ecografie cardiaca si abdominala', 1.00, 150.00, 150.00),
-(12, 5, 9, NULL, 'Serviciu: Profil biochimic complet laborator', 1.00, 140.00, 140.00),
-(13, 5, NULL, 13, 'Medicament: Vetmedin 2.5mg capsule', 1.00, 145.00, 145.00),
-(14, 6, 1, NULL, 'Serviciu: Consultatie generala dermatologica', 1.00, 100.00, 100.00),
-(15, 6, NULL, 7, 'Medicament: Simparica Trio 10-20kg', 1.00, 60.00, 60.00),
-(16, 6, NULL, 12, 'Medicament: Advocate Solutie Spot-on', 1.00, 70.00, 70.00),
-(17, 7, 1, NULL, 'Serviciu: Consultatie generala', 1.00, 100.00, 100.00),
-(18, 7, NULL, 3, 'Medicament: Meloxidyl 1.5mg/ml suspensie', 1.00, 75.00, 75.00),
-(19, 8, 4, NULL, 'Serviciu: Vaccinare polivalenta felina', 1.00, 110.00, 110.00),
-(20, 9, 5, NULL, 'Serviciu: Detartraj cu ultrasunete', 1.00, 250.00, 250.00),
-(21, 10, 8, NULL, 'Serviciu: Ecografie de control', 1.00, 150.00, 150.00),
-(22, 10, NULL, 14, 'Medicament: Cestal Plus comprimate', 1.00, 40.00, 40.00),
-(23, 11, 2, NULL, 'Serviciu: Consultatie de urgenta (triaj critic)', 1.00, 180.00, 180.00),
-(24, 11, 10, NULL, 'Serviciu: Terapie intensiva si perfuzie urgenta', 1.00, 120.00, 120.00),
-(25, 11, 9, NULL, 'Serviciu: Coagulograma si profil hemostaza', 1.00, 140.00, 140.00),
-(26, 11, 11, NULL, 'Serviciu: Manopera administrare tratament injectabil', 2.00, 30.00, 60.00),
-(27, 11, NULL, 9, 'Medicament: Vitamina K1 injectabila (3 fiole)', 3.00, 85.00, 255.00),
-(28, 11, NULL, 10, 'Medicament: Cerenia 10mg/ml solutie urgenta', 1.00, 160.00, 160.00),
-(29, 12, 2, NULL, 'Serviciu: Consultatie de urgenta traumatologie', 1.00, 180.00, 180.00),
-(30, 12, 11, NULL, 'Serviciu: Manopera injectabila si hemostaza', 1.00, 30.00, 30.00),
-(31, 12, NULL, 8, 'Medicament: Synulox 50mg comprimate', 1.00, 55.00, 55.00),
-(32, 12, NULL, 15, 'Medicament: Dexamed 4mg/ml injectabil', 1.00, 65.00, 65.00);
+INSERT INTO `detalii_factura` (`id_detaliu_factura`, `id_factura`, `id_serviciu`, `id_medicament`, `id_accesoriu`, `descriere`, `cantitate`, `pret_unitar`, `valoare`) VALUES
+(1, 1, 1, NULL, NULL, 'Serviciu: Consultatie generala', 1.00, 100.00, 100.00),
+(2, 1, 6, NULL, NULL, 'Serviciu: Toaletaj auricular si curatare', 1.00, 50.00, 50.00),
+(3, 1, NULL, 2, NULL, 'Medicament: Otisan Solutie Otica 20ml', 1.00, 45.00, 45.00),
+(4, 2, 1, NULL, NULL, 'Serviciu: Consultatie generala', 1.00, 100.00, 100.00),
+(5, 3, 4, NULL, NULL, 'Serviciu: Vaccinare polivalenta felina', 1.00, 110.00, 110.00),
+(6, 3, 7, NULL, NULL, 'Serviciu: Microcipare si emitere carnet', 1.00, 80.00, 80.00),
+(7, 4, 1, NULL, NULL, 'Serviciu: Consultatie generala ortopedica', 1.00, 100.00, 100.00),
+(8, 4, 11, NULL, NULL, 'Serviciu: Manopera administrare tratament injectabil', 1.00, 30.00, 30.00),
+(9, 4, NULL, 11, NULL, 'Medicament: Rimadyl 50mg comprimate', 1.00, 95.00, 95.00),
+(10, 5, 1, NULL, NULL, 'Serviciu: Consultatie cardiologica specializata', 1.00, 100.00, 100.00),
+(11, 5, 8, NULL, NULL, 'Serviciu: Ecografie cardiaca si abdominala', 1.00, 150.00, 150.00),
+(12, 5, 9, NULL, NULL, 'Serviciu: Profil biochimic complet laborator', 1.00, 140.00, 140.00),
+(13, 5, NULL, 13, NULL, 'Medicament: Vetmedin 2.5mg capsule', 1.00, 145.00, 145.00),
+(14, 6, 1, NULL, NULL, 'Serviciu: Consultatie generala dermatologica', 1.00, 100.00, 100.00),
+(15, 6, NULL, 7, NULL, 'Medicament: Simparica Trio 10-20kg', 1.00, 60.00, 60.00),
+(16, 6, NULL, 12, NULL, 'Medicament: Advocate Solutie Spot-on', 1.00, 70.00, 70.00),
+(17, 7, 1, NULL, NULL, 'Serviciu: Consultatie generala', 1.00, 100.00, 100.00),
+(18, 7, NULL, 3, NULL, 'Medicament: Meloxidyl 1.5mg/ml suspensie', 1.00, 75.00, 75.00),
+(19, 8, 4, NULL, NULL, 'Serviciu: Vaccinare polivalenta felina', 1.00, 110.00, 110.00),
+(20, 9, 5, NULL, NULL, 'Serviciu: Detartraj cu ultrasunete', 1.00, 250.00, 250.00),
+(21, 10, 8, NULL, NULL, 'Serviciu: Ecografie de control', 1.00, 150.00, 150.00),
+(22, 10, NULL, 14, NULL, 'Medicament: Cestal Plus comprimate', 1.00, 40.00, 40.00),
+(23, 11, 2, NULL, NULL, 'Serviciu: Consultatie de urgenta (triaj critic)', 1.00, 180.00, 180.00),
+(24, 11, 10, NULL, NULL, 'Serviciu: Terapie intensiva si perfuzie urgenta', 1.00, 120.00, 120.00),
+(25, 11, 9, NULL, NULL, 'Serviciu: Coagulograma si profil hemostaza', 1.00, 140.00, 140.00),
+(26, 11, 11, NULL, NULL, 'Serviciu: Manopera administrare tratament injectabil', 2.00, 30.00, 60.00),
+(27, 11, NULL, 9, NULL, 'Medicament: Vitamina K1 injectabila (3 fiole)', 3.00, 85.00, 255.00),
+(28, 11, NULL, 10, NULL, 'Medicament: Cerenia 10mg/ml solutie urgenta', 1.00, 160.00, 160.00),
+(29, 12, 2, NULL, NULL, 'Serviciu: Consultatie de urgenta traumatologie', 1.00, 180.00, 180.00),
+(30, 12, 11, NULL, NULL, 'Serviciu: Manopera injectabila si hemostaza', 1.00, 30.00, 30.00),
+(31, 12, NULL, 8, NULL, 'Medicament: Synulox 50mg comprimate', 1.00, 55.00, 55.00),
+(32, 12, NULL, 15, NULL, 'Medicament: Dexamed 4mg/ml injectabil', 1.00, 65.00, 65.00);
 
 -- --------------------------------------------------------
 
@@ -523,6 +564,41 @@ INSERT INTO `miscari_stoc` (`id_miscare`, `id_medicament`, `id_utilizator`, `id_
 (11, 9, 1, NULL, 'Iesire', 3.00, '2026-11-14 20:00:00', 'Consum protocol urgenta intoxicatie #11 (Vit K1)'),
 (12, 8, 4, NULL, 'Iesire', 1.00, '2026-11-16 21:40:00', 'Eliberare antibiotic plaga #12 (Synulox)'),
 (13, 14, 1, NULL, 'Ajustare', 1.00, '2026-11-15 17:00:00', 'Casare / tableta deteriorata la inventar');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `operatii`
+--
+
+CREATE TABLE `operatii` (
+  `id_operatie` int(11) NOT NULL,
+  `id_animal` int(11) NOT NULL,
+  `id_medic` int(11) NOT NULL,
+  `id_consultatie` int(11) DEFAULT NULL,
+  `denumire_operatie` varchar(100) NOT NULL,
+  `tip_operatie` varchar(50) NOT NULL DEFAULT 'Planificata',
+  `data_operatie` date NOT NULL,
+  `ora_inceput` time DEFAULT NULL,
+  `durata_minute` int(11) DEFAULT NULL,
+  `tip_anestezie` varchar(50) DEFAULT NULL,
+  `rezultat` varchar(50) NOT NULL DEFAULT 'Reusita',
+  `observatii` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `operatii`
+--
+
+INSERT INTO `operatii` (`id_operatie`, `id_animal`, `id_medic`, `id_consultatie`, `denumire_operatie`, `tip_operatie`, `data_operatie`, `ora_inceput`, `durata_minute`, `tip_anestezie`, `rezultat`, `observatii`) VALUES
+(1, 1, 1, 1, 'Detartraj cu ultrasunete si lustruire', 'Planificata', '2026-11-12', '09:00:00', 45, 'Inhalatorie (Isofluran)', 'Reusita', 'Fara complicatii. Recomandata igiena orala saptamanala.'),
+(2, 4, 1, NULL, 'Castrare motan (orhidectomie)', 'Planificata', '2026-11-13', '10:30:00', 30, 'Generala injectabila', 'Reusita', 'Recuperare rapida post-anestezica. Purtare guler de protectie 5 zile.'),
+(3, 7, 4, 5, 'Osteosinteza fractura diafizara femur drept', 'Planificata', '2026-11-13', '12:00:00', 110, 'Inhalatorie cu monitorizare ATI', 'Reusita', 'Fixare cu placa si 6 suruburi din titan. Control radiologic la 30 zile.'),
+(4, 14, 1, 10, 'Laparotomie exploratorie si gastropexie (torsiune)', 'Urgenta', '2026-11-15', '22:15:00', 135, 'Inhalatorie de urgenta + suport volemic', 'Reusita', 'Stomac repozitionat, fara necroza splenica. Pacient stabilizat la ATI.'),
+(5, 5, 2, 3, 'Ovariohisterectomie felina (sterilizare)', 'Planificata', '2026-11-16', '11:00:00', 50, 'Generala injectabila', 'Reusita', 'Incizie pe linia mediana alba. Sutura intradermica resorbabila.'),
+(6, 10, 4, NULL, 'Artrocentaza si lavaj articular genunchi drept', 'Planificata', '2026-11-17', '14:00:00', 40, 'Sedare profunda + analgezie locala', 'Reusita', 'Lichid sinovial trimis la citologie. Inflamatie serofibrinoasa.'),
+(7, 3, 1, NULL, 'Sutura plaga traumatica sfasiata flanc stang', 'Urgenta', '2026-11-18', '19:30:00', 60, 'Sedare + anestezie infiltrativa', 'Reusita', 'Toaletare chirurgicala, debridare si sutura in dublu plan. Dren Penrose 48h.'),
+(8, 15, 2, NULL, 'Excizie papilom cutanat regiune cervicala', 'Planificata', '2026-11-19', '10:00:00', 25, 'Anestezie locala cu infiltratie', 'Reusita', 'Margini de siguranta curate. Formatiune trimisa la examen histopatologic.');
 
 -- --------------------------------------------------------
 
@@ -781,6 +857,36 @@ INSERT INTO `stocuri` (`id_stoc`, `id_medicament`, `cantitate_disponibila`, `dat
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `stocuri_accesorii`
+--
+
+CREATE TABLE `stocuri_accesorii` (
+  `id_stoc_accesoriu` int(11) NOT NULL,
+  `id_accesoriu` int(11) NOT NULL,
+  `cantitate_disponibila` int(11) NOT NULL DEFAULT 0,
+  `locatie_raft` varchar(30) DEFAULT NULL,
+  `data_actualizarii` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `stocuri_accesorii`
+--
+
+INSERT INTO `stocuri_accesorii` (`id_stoc_accesoriu`, `id_accesoriu`, `cantitate_disponibila`, `locatie_raft`, `data_actualizarii`) VALUES
+(1, 1, 12, 'Raft A-1 (Diete)', '2026-11-26 22:32:39'),
+(2, 2, 2, 'Raft A-2 (Diete)', '2026-11-26 22:32:39'),
+(3, 3, 7, 'Raft B-1 (Accesorii)', '2026-11-26 22:32:39'),
+(4, 4, 0, 'Raft B-2 (Accesorii)', '2026-11-26 22:32:39'),
+(5, 5, 1, 'Raft D-1 (Transport)', '2026-11-26 22:32:39'),
+(6, 6, 14, 'Raft C-1 (Igiena)', '2026-11-26 22:32:39'),
+(7, 7, 3, 'Raft C-2 (Igiena)', '2026-11-26 22:32:39'),
+(8, 8, 0, 'Raft E-1 (Confort)', '2026-11-26 22:32:39'),
+(9, 9, 8, 'Raft E-2 (Jucarii)', '2026-11-26 22:32:39'),
+(10, 10, 5, 'Raft C-3 (Igiena)', '2026-11-26 22:32:39');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `tratamente`
 --
 
@@ -866,7 +972,13 @@ INSERT INTO `vaccinari` (`id_vaccinare`, `id_animal`, `id_medic`, `id_consultati
 (2, 5, 2, 3, 'Nobivac Tricat Trio', '2026-11-11', '2027-11-11', 'Administrat subcutanat, lot 55102, toleranta excelenta'),
 (3, 7, 1, 4, 'Nobivac DHPPi + L4', '2026-11-11', '2027-11-11', 'Vaccinare polivalenta canina + leptospiroza'),
 (4, 9, 2, 8, 'Nobivac Tricat Trio', '2026-11-13', '2027-11-13', 'Imunizare anuala efectuata, rapel la 12 luni'),
-(5, 11, 2, 6, 'Nobivac Puppy DP', '2026-11-12', '2027-11-12', 'Profilaxie anuala completa');
+(5, 11, 2, 6, 'Nobivac Puppy DP', '2026-11-12', '2027-11-12', 'Profilaxie anuala completa'),
+(6, 3, 1, NULL, 'Nobivac Rabies (Antirabic)', '2025-11-25', '2026-11-25', 'Rapel anual scadent ASTAZI! Notificare proprietar.'),
+(7, 6, 2, NULL, 'Nobivac DHPPI + L4', '2025-11-26', '2026-11-26', 'Rapel scadent maine (in 1 zi). SMS transmis.'),
+(8, 8, 2, NULL, 'Nobivac Tricat Trio', '2025-11-28', '2026-11-28', 'Rapel scadent in 3 zile.'),
+(9, 10, 1, NULL, 'Versican Plus DHPPi', '2025-11-30', '2026-11-30', 'Rapel scadent in 5 zile.'),
+(10, 12, 2, NULL, 'Nobivac Puppy DP', '2025-12-01', '2026-12-01', 'Rapel scadent in 6 zile.'),
+(11, 13, 3, NULL, 'Purevax RCP FeLV', '2025-12-02', '2026-12-02', 'Rapel scadent in 7 zile.');
 
 -- --------------------------------------------------------
 
@@ -900,6 +1012,48 @@ CREATE TABLE `vw_alerte_stoc_scazut` (
 ,`stoc_minim` int(11)
 ,`stoc_curent` decimal(10,2)
 ,`stare_stoc` varchar(12)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `vw_alerte_vaccinari_rapel`
+-- (See below for the actual view)
+--
+CREATE TABLE `vw_alerte_vaccinari_rapel` (
+`id_vaccinare` int(11)
+,`nume_animal` varchar(50)
+,`specie` varchar(50)
+,`microcip` varchar(50)
+,`nume_proprietar` varchar(101)
+,`telefon_proprietar` varchar(20)
+,`denumire_vaccin` varchar(100)
+,`data_vaccinarii` date
+,`data_recomandata_repetare` date
+,`zile_pana_la_rapel` int(7)
+,`interval_alerta` varchar(18)
+,`medic_veterinar` varchar(101)
+,`observatii` text
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `vw_consultatii_fara_prescriptie`
+-- (See below for the actual view)
+--
+CREATE TABLE `vw_consultatii_fara_prescriptie` (
+`id_consultatie` int(11)
+,`data_consultatie` datetime
+,`nume_animal` varchar(50)
+,`specie` varchar(50)
+,`nume_proprietar` varchar(101)
+,`telefon_proprietar` varchar(20)
+,`nume_medic` varchar(101)
+,`motiv_prezentare` text
+,`evaluare_clinica` text
+,`recomandari_post_consult` text
+,`tip_consultatie` varchar(46)
 );
 
 -- --------------------------------------------------------
@@ -1006,6 +1160,31 @@ CREATE TABLE `vw_jurnal_intrari_recente_stoc` (
 ,`unitate_masura` varchar(20)
 ,`receptionat_de` varchar(101)
 ,`motiv` varchar(255)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `vw_jurnal_operatii_chirurgicale`
+-- (See below for the actual view)
+--
+CREATE TABLE `vw_jurnal_operatii_chirurgicale` (
+`id_operatie` int(11)
+,`data_operatie` date
+,`ora_inceput` time
+,`denumire_operatie` varchar(100)
+,`tip_operatie` varchar(50)
+,`durata_minute` int(11)
+,`tip_anestezie` varchar(50)
+,`rezultat` varchar(50)
+,`nume_animal` varchar(50)
+,`specie` varchar(50)
+,`rasa` varchar(50)
+,`nume_proprietar` varchar(101)
+,`telefon_proprietar` varchar(20)
+,`chirurg_responsabil` varchar(101)
+,`specializare_chirurg` varchar(100)
+,`observatii_operatorii` text
 );
 
 -- --------------------------------------------------------
@@ -1118,6 +1297,29 @@ CREATE TABLE `vw_statistica_programari_status` (
 ,`nume_medic` varchar(101)
 ,`status_programare` varchar(30)
 ,`numar_programari` bigint(21)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `vw_stocuri_accesorii_furnizori`
+-- (See below for the actual view)
+--
+CREATE TABLE `vw_stocuri_accesorii_furnizori` (
+`id_accesoriu` int(11)
+,`nume_accesoriu` varchar(100)
+,`categorie` varchar(50)
+,`producator` varchar(100)
+,`pret_achizitie` decimal(10,2)
+,`pret_vanzare` decimal(10,2)
+,`stoc_minim` int(11)
+,`stoc_curent` int(11)
+,`unitate_masura` varchar(20)
+,`status_stoc` varchar(12)
+,`locatie_raft` varchar(30)
+,`furnizor_recomandat` varchar(100)
+,`telefon_furnizor` varchar(20)
+,`email_furnizor` varchar(100)
 );
 
 -- --------------------------------------------------------
@@ -1247,6 +1449,24 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- --------------------------------------------------------
 
 --
+-- Structure for view `vw_alerte_vaccinari_rapel`
+--
+DROP TABLE IF EXISTS `vw_alerte_vaccinari_rapel`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_alerte_vaccinari_rapel`  AS SELECT `v`.`id_vaccinare` AS `id_vaccinare`, `a`.`nume` AS `nume_animal`, `a`.`specie` AS `specie`, `a`.`microcip` AS `microcip`, concat(`p`.`nume`,' ',`p`.`prenume`) AS `nume_proprietar`, `p`.`telefon` AS `telefon_proprietar`, `v`.`denumire_vaccin` AS `denumire_vaccin`, `v`.`data_vaccinarii` AS `data_vaccinarii`, `v`.`data_recomandata_repetare` AS `data_recomandata_repetare`, to_days(`v`.`data_recomandata_repetare`) - to_days(curdate()) AS `zile_pana_la_rapel`, CASE WHEN `v`.`data_recomandata_repetare` = curdate() THEN 'Astazi' WHEN to_days(`v`.`data_recomandata_repetare`) - to_days(curdate()) between 1 and 3 THEN 'Urmatoarele 3 zile' WHEN to_days(`v`.`data_recomandata_repetare`) - to_days(curdate()) between 4 and 7 THEN 'Urmatoarele 7 zile' WHEN to_days(`v`.`data_recomandata_repetare`) - to_days(curdate()) < 0 THEN 'Termen depasit' ELSE 'Peste 7 zile' END AS `interval_alerta`, concat(`u`.`nume`,' ',`u`.`prenume`) AS `medic_veterinar`, `v`.`observatii` AS `observatii` FROM ((((`vaccinari` `v` join `animale` `a` on(`v`.`id_animal` = `a`.`id_animal`)) join `proprietari` `p` on(`a`.`id_proprietar` = `p`.`id_proprietar`)) join `medici_veterinari` `m` on(`v`.`id_medic` = `m`.`id_medic`)) join `utilizatori` `u` on(`m`.`id_utilizator` = `u`.`id_utilizator`)) WHERE `v`.`data_recomandata_repetare` is not null AND to_days(`v`.`data_recomandata_repetare`) - to_days(curdate()) between 0 and 7 ORDER BY `v`.`data_recomandata_repetare` ASC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_consultatii_fara_prescriptie`
+--
+DROP TABLE IF EXISTS `vw_consultatii_fara_prescriptie`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_consultatii_fara_prescriptie`  AS SELECT `c`.`id_consultatie` AS `id_consultatie`, `c`.`data_consultatie` AS `data_consultatie`, `a`.`nume` AS `nume_animal`, `a`.`specie` AS `specie`, concat(`p`.`nume`,' ',`p`.`prenume`) AS `nume_proprietar`, `p`.`telefon` AS `telefon_proprietar`, concat(`u`.`nume`,' ',`u`.`prenume`) AS `nume_medic`, `c`.`simptome` AS `motiv_prezentare`, `c`.`observatii` AS `evaluare_clinica`, `c`.`recomandari` AS `recomandari_post_consult`, 'Fara medicatie (Control de rutina / Preventiv)' AS `tip_consultatie` FROM (((((`consultatii` `c` join `animale` `a` on(`c`.`id_animal` = `a`.`id_animal`)) join `proprietari` `p` on(`a`.`id_proprietar` = `p`.`id_proprietar`)) join `medici_veterinari` `m` on(`c`.`id_medic` = `m`.`id_medic`)) join `utilizatori` `u` on(`m`.`id_utilizator` = `u`.`id_utilizator`)) left join `consultatii_medicamente` `cm` on(`c`.`id_consultatie` = `cm`.`id_consultatie`)) WHERE `cm`.`id_consultatie` is null ORDER BY `c`.`data_consultatie` DESC ;
+
+-- --------------------------------------------------------
+
+--
 -- Structure for view `vw_consum_medicamente_tratamente`
 --
 DROP TABLE IF EXISTS `vw_consum_medicamente_tratamente`;
@@ -1297,6 +1517,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 DROP TABLE IF EXISTS `vw_jurnal_intrari_recente_stoc`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_jurnal_intrari_recente_stoc`  AS SELECT `ms`.`id_miscare` AS `id_miscare`, `ms`.`data_miscarii` AS `data_miscarii`, `m`.`denumire` AS `nume_medicament`, `m`.`forma` AS `forma`, `ms`.`cantitate` AS `cantitate`, `m`.`unitate_masura` AS `unitate_masura`, concat(`u`.`nume`,' ',`u`.`prenume`) AS `receptionat_de`, `ms`.`motiv` AS `motiv` FROM ((`miscari_stoc` `ms` join `medicamente` `m` on(`ms`.`id_medicament` = `m`.`id_medicament`)) join `utilizatori` `u` on(`ms`.`id_utilizator` = `u`.`id_utilizator`)) WHERE `ms`.`tip_miscare` = 'Intrare' ORDER BY `ms`.`data_miscarii` DESC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_jurnal_operatii_chirurgicale`
+--
+DROP TABLE IF EXISTS `vw_jurnal_operatii_chirurgicale`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_jurnal_operatii_chirurgicale`  AS SELECT `op`.`id_operatie` AS `id_operatie`, `op`.`data_operatie` AS `data_operatie`, `op`.`ora_inceput` AS `ora_inceput`, `op`.`denumire_operatie` AS `denumire_operatie`, `op`.`tip_operatie` AS `tip_operatie`, `op`.`durata_minute` AS `durata_minute`, `op`.`tip_anestezie` AS `tip_anestezie`, `op`.`rezultat` AS `rezultat`, `a`.`nume` AS `nume_animal`, `a`.`specie` AS `specie`, `a`.`rasa` AS `rasa`, concat(`p`.`nume`,' ',`p`.`prenume`) AS `nume_proprietar`, `p`.`telefon` AS `telefon_proprietar`, concat(`u`.`nume`,' ',`u`.`prenume`) AS `chirurg_responsabil`, `m`.`specializare` AS `specializare_chirurg`, `op`.`observatii` AS `observatii_operatorii` FROM ((((`operatii` `op` join `animale` `a` on(`op`.`id_animal` = `a`.`id_animal`)) join `proprietari` `p` on(`a`.`id_proprietar` = `p`.`id_proprietar`)) join `medici_veterinari` `m` on(`op`.`id_medic` = `m`.`id_medic`)) join `utilizatori` `u` on(`m`.`id_utilizator` = `u`.`id_utilizator`)) ORDER BY `op`.`data_operatie` DESC, `op`.`ora_inceput` DESC ;
 
 -- --------------------------------------------------------
 
@@ -1355,6 +1584,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- --------------------------------------------------------
 
 --
+-- Structure for view `vw_stocuri_accesorii_furnizori`
+--
+DROP TABLE IF EXISTS `vw_stocuri_accesorii_furnizori`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_stocuri_accesorii_furnizori`  AS SELECT `acc`.`id_accesoriu` AS `id_accesoriu`, `acc`.`denumire` AS `nume_accesoriu`, `acc`.`categorie` AS `categorie`, `acc`.`producator` AS `producator`, `acc`.`pret_achizitie` AS `pret_achizitie`, `acc`.`pret_vanzare` AS `pret_vanzare`, `acc`.`stoc_minim` AS `stoc_minim`, coalesce(`st`.`cantitate_disponibila`,0) AS `stoc_curent`, `acc`.`unitate_masura` AS `unitate_masura`, CASE WHEN coalesce(`st`.`cantitate_disponibila`,0) = 0 THEN 'STOC EPUIZAT' WHEN coalesce(`st`.`cantitate_disponibila`,0) <= `acc`.`stoc_minim` THEN 'STOC CRITIC' ELSE 'STOC OPTIM' END AS `status_stoc`, `st`.`locatie_raft` AS `locatie_raft`, `fur`.`denumire` AS `furnizor_recomandat`, `fur`.`telefon` AS `telefon_furnizor`, `fur`.`email` AS `email_furnizor` FROM ((`accesorii` `acc` left join `stocuri_accesorii` `st` on(`acc`.`id_accesoriu` = `st`.`id_accesoriu`)) join `furnizori` `fur` on(`acc`.`id_furnizor` = `fur`.`id_furnizor`)) WHERE `acc`.`activ` = 1 ORDER BY coalesce(`st`.`cantitate_disponibila`,0) ASC ;
+
+-- --------------------------------------------------------
+
+--
 -- Structure for view `vw_stocuri_medicamentoase`
 --
 DROP TABLE IF EXISTS `vw_stocuri_medicamentoase`;
@@ -1409,6 +1647,13 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `accesorii`
+--
+ALTER TABLE `accesorii`
+  ADD PRIMARY KEY (`id_accesoriu`),
+  ADD KEY `idx_accesorii_furnizor` (`id_furnizor`);
 
 --
 -- Indexes for table `animale`
@@ -1522,6 +1767,15 @@ ALTER TABLE `miscari_stoc`
   ADD KEY `idx_miscari_medicament` (`id_medicament`);
 
 --
+-- Indexes for table `operatii`
+--
+ALTER TABLE `operatii`
+  ADD PRIMARY KEY (`id_operatie`),
+  ADD KEY `idx_operatii_animal` (`id_animal`),
+  ADD KEY `idx_operatii_medic` (`id_medic`),
+  ADD KEY `idx_operatii_consultatie` (`id_consultatie`);
+
+--
 -- Indexes for table `permisiuni`
 --
 ALTER TABLE `permisiuni`
@@ -1578,6 +1832,13 @@ ALTER TABLE `stocuri`
   ADD UNIQUE KEY `uq_stocuri_medicament` (`id_medicament`);
 
 --
+-- Indexes for table `stocuri_accesorii`
+--
+ALTER TABLE `stocuri_accesorii`
+  ADD PRIMARY KEY (`id_stoc_accesoriu`),
+  ADD UNIQUE KEY `uq_stocuri_accesoriu` (`id_accesoriu`);
+
+--
 -- Indexes for table `tratamente`
 --
 ALTER TABLE `tratamente`
@@ -1605,6 +1866,12 @@ ALTER TABLE `vaccinari`
 --
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `accesorii`
+--
+ALTER TABLE `accesorii`
+  MODIFY `id_accesoriu` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `animale`
@@ -1673,6 +1940,12 @@ ALTER TABLE `miscari_stoc`
   MODIFY `id_miscare` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `operatii`
+--
+ALTER TABLE `operatii`
+  MODIFY `id_operatie` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
 -- AUTO_INCREMENT for table `permisiuni`
 --
 ALTER TABLE `permisiuni`
@@ -1715,6 +1988,12 @@ ALTER TABLE `stocuri`
   MODIFY `id_stoc` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `stocuri_accesorii`
+--
+ALTER TABLE `stocuri_accesorii`
+  MODIFY `id_stoc_accesoriu` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
 -- AUTO_INCREMENT for table `tratamente`
 --
 ALTER TABLE `tratamente`
@@ -1735,6 +2014,12 @@ ALTER TABLE `vaccinari`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `accesorii`
+--
+ALTER TABLE `accesorii`
+  ADD CONSTRAINT `fk_accesorii_furnizor` FOREIGN KEY (`id_furnizor`) REFERENCES `furnizori` (`id_furnizor`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `animale`
@@ -1816,6 +2101,14 @@ ALTER TABLE `miscari_stoc`
   ADD CONSTRAINT `fk_ms_utilizator` FOREIGN KEY (`id_utilizator`) REFERENCES `utilizatori` (`id_utilizator`) ON UPDATE CASCADE;
 
 --
+-- Constraints for table `operatii`
+--
+ALTER TABLE `operatii`
+  ADD CONSTRAINT `fk_operatii_animal` FOREIGN KEY (`id_animal`) REFERENCES `animale` (`id_animal`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_operatii_consultatie` FOREIGN KEY (`id_consultatie`) REFERENCES `consultatii` (`id_consultatie`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_operatii_medic` FOREIGN KEY (`id_medic`) REFERENCES `medici_veterinari` (`id_medic`) ON UPDATE CASCADE;
+
+--
 -- Constraints for table `plati`
 --
 ALTER TABLE `plati`
@@ -1840,6 +2133,12 @@ ALTER TABLE `roluri_permisiuni`
 --
 ALTER TABLE `stocuri`
   ADD CONSTRAINT `fk_stocuri_medicament` FOREIGN KEY (`id_medicament`) REFERENCES `medicamente` (`id_medicament`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `stocuri_accesorii`
+--
+ALTER TABLE `stocuri_accesorii`
+  ADD CONSTRAINT `fk_stocuri_accesoriu` FOREIGN KEY (`id_accesoriu`) REFERENCES `accesorii` (`id_accesoriu`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `tratamente`
